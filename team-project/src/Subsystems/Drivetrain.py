@@ -1,6 +1,10 @@
 from ..Drivers.Motor import Motor
 from pathlib import Path
 import json
+import board
+
+def board_pin(gpio_number):
+    return getattr(board, f"GP{gpio_number}")
 
 """
 Note: Without IMU specification, the robot will not be able to rotate.
@@ -18,18 +22,18 @@ class Drivetrain:
 
         # Instantiate all motors (assuming 2 motors for a 2WD robot)
         self.l = Motor(
-            dt_cfg['MOTOR_L_IN_1'], 
-            dt_cfg['MOTOR_L_IN_2'], 
-            dt_cfg['MOTOR_L_PHASE_A'], 
-            dt_cfg['MOTOR_L_PHASE_B'],  
+            board_pin(dt_cfg['MOTOR_L_IN_1']), 
+            board_pin(dt_cfg['MOTOR_L_IN_2']), 
+            board_pin(dt_cfg['MOTOR_L_PHASE_A']), 
+            board_pin(dt_cfg['MOTOR_L_PHASE_B']),  
             dt_cfg['MAX_SPEED'],
             dt_cfg['FREQUENCY']
         )
         self.r = Motor(
-            dt_cfg['MOTOR_R_IN_1'], 
-            dt_cfg['MOTOR_R_IN_2'], 
-            dt_cfg['MOTOR_R_PHASE_A'], 
-            dt_cfg['MOTOR_R_PHASE_B'],  
+            board_pin(dt_cfg['MOTOR_R_IN_1']), 
+            board_pin(dt_cfg['MOTOR_R_IN_2']), 
+            board_pin(dt_cfg['MOTOR_R_PHASE_A']), 
+            board_pin(dt_cfg['MOTOR_R_PHASE_B']), 
             dt_cfg['MAX_SPEED'],
             dt_cfg['FREQUENCY']
         )
